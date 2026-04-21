@@ -1,0 +1,333 @@
+/* login.component.css */
+.login-container {
+  min-height: 100vh;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Panel izquierdo - Solo desktop */
+.left-panel {
+  background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+  flex: 1;
+  max-width: 50%;
+  position: relative;
+  padding: 1rem;
+}
+
+.left-panel .doctor-image-container {
+  border-radius: 20px;
+}
+
+.left-panel .doctor-image {
+  width: 85%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.left-panel .logo-container .logo_plm {
+  width: 290px;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Header móvil */
+.mobile-header {
+  width: 100%;
+}
+
+.mobile-logo-container .mobile-logo {
+  width: 180px;
+  height: auto;
+  object-fit: cover;
+}
+
+.mobile-doctor-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mobile-doctor-image {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #4f46e5;
+  box-shadow: 0 4px 20px rgba(79, 70, 229, 0.3);
+}
+
+/* Panel derecho */
+.right-panel {
+  flex: 1;
+  background: #fafafa;
+  padding: 2rem;
+}
+
+.right-panel .form-wrapper {
+  width: 100%;
+  max-width: 400px;
+}
+
+.right-panel .welcome-title {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 2rem;
+}
+
+.right-panel .welcome-title .wave-emoji {
+  font-size: 2rem;
+  margin-left: 0.5rem;
+}
+
+.right-panel .welcome-subtitle {
+  color: #6b7280;
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+}
+
+/* Formulario */
+.login-form .form-field {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.recordar {
+  font-size: 1.2rem !important;
+}
+
+.login-form .form-field ::ng-deep .mat-mdc-form-field-outline {
+  color: #e5e7eb;
+}
+
+.login-form .form-field ::ng-deep .mat-mdc-form-field-focus-overlay {
+  background-color: transparent;
+}
+
+.login-form .form-field ::ng-deep .mdc-notched-outline__leading,
+.login-form .form-field ::ng-deep .mdc-notched-outline__notch,
+.login-form .form-field ::ng-deep .mdc-notched-outline__trailing {
+  border-color: #e5e7eb;
+  border-width: 1px;
+}
+
+.login-form .form-field ::ng-deep .mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+.login-form .form-field ::ng-deep .mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+.login-form .form-field ::ng-deep .mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
+  border-color: #4f46e5;
+  border-width: 2px;
+}
+
+.login-form .form-field ::ng-deep .mat-mdc-input-element {
+  color: #374151;
+}
+
+.login-form .form-field ::ng-deep .mat-mdc-form-field-label {
+  color: #6b7280;
+}
+
+.login-form .form-options .remember-checkbox ::ng-deep .mdc-checkbox {
+  padding: 0;
+}
+
+.login-form .form-options .remember-checkbox ::ng-deep .mdc-form-field {
+  color: #374151;
+  font-size: 0.875rem;
+}
+
+.login-form .form-options .forgot-link {
+  color: #3F3F3F;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: normal;
+}
+
+.login-form .form-options .forgot-link:hover {
+  text-decoration: underline;
+  color: #3730a3;
+}
+
+.login-form .login-button {
+  background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  text-transform: none;
+}
+
+.login-form .login-button:hover:not([disabled]) {
+  background: linear-gradient(135deg, #3730a3 0%, #1d4ed8 100%);
+}
+
+.login-form .login-button:disabled {
+  background: #d1d5db;
+  color: #9ca3af;
+  box-shadow: none;
+}
+
+.login-form .login-button ::ng-deep .mat-button-focus-overlay {
+  display: none;
+}
+
+.login-form .register-text {
+  color: #6b7280;
+  font-size: 1.2rem;
+}
+
+.login-form .register-link {
+  color: #45A2FC;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.login-form .register-link:hover {
+  text-decoration: underline;
+  color: #3730a3;
+}
+
+::ng-deep .mat-mdc-form-field-has-icon-suffix .mat-mdc-text-field-wrapper {
+  background-color: #fafafa !important;
+}
+
+::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: #fafafa !important;
+} 
+
+::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::before {
+  border-bottom-color: blue !important; 
+}
+
+/* Responsive - Tablet */
+@media (max-width: 991px) {
+  .login-container .right-panel {
+    padding: 1.5rem;
+    width: 100%;
+  }
+  
+  .right-panel .welcome-title {
+    font-size: 1.8rem;
+  }
+  
+  .right-panel .welcome-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .mobile-logo-container .mobile-logo {
+    width: 160px;
+  }
+
+  .mobile-doctor-image {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+  .login-container {
+    background: #fafafa;
+  }
+
+  .right-panel {
+    padding: 1rem;
+    width: 100%;
+    min-height: 100vh;
+  }
+  
+  .right-panel .form-wrapper {
+    max-width: 100%;
+    width: 100%;
+  }
+  
+  .right-panel .welcome-title {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .right-panel .welcome-subtitle {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+  }
+
+  .mobile-header {
+    margin-bottom: 2rem;
+  }
+
+  .mobile-logo-container {
+    margin-bottom: 1.5rem;
+  }
+
+  .mobile-logo-container .mobile-logo {
+    width: 265px;
+  }
+
+  .mobile-doctor-container {
+    margin-bottom: 1.5rem;
+  }
+
+  .mobile-doctor-image {
+    width: 80px;
+    height: 80px;
+    border-width: 3px;
+  }
+
+  .login-form .form-field {
+    margin-bottom: 1.2rem;
+  }
+
+  .login-form .form-options {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+
+  .login-form .form-options .forgot-link {
+    font-size: 1rem;
+  }
+
+  .recordar {
+    font-size: 1rem !important;
+  }
+
+  .login-button {
+    padding: 1rem 2rem !important;
+    font-size: 1.1rem !important;
+  }
+
+  .register-text {
+    font-size: 1rem !important;
+  }
+}
+
+/* Responsive - Mobile pequeño */
+@media (max-width: 480px) {
+  .right-panel {
+    padding: 0.75rem;
+  }
+
+  .right-panel .welcome-title {
+    font-size: 1.3rem;
+  }
+
+  .right-panel .welcome-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .mobile-logo-container .mobile-logo {
+    width: 180px;
+  }
+
+
+  .login-form .form-options {
+    text-align: left;
+  }
+
+  .login-form .register-text {
+    font-size: 0.9rem !important;
+  }
+}

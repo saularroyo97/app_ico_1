@@ -1,0 +1,32 @@
+<mat-card [ngClass]="getCardClass()">
+  <mat-card-content class="notification-content">
+    <div class="notification-text">
+      <div class="notification-message">{{ notification.message }}</div>
+      <small>{{ notification.time }}</small>
+    </div>
+
+    <!-- Botón principal dinámico -->
+    <div class="notification-action">
+      <button 
+        mat-button 
+        [color]="getButtonColor()" 
+        (click)="onActionClick()"
+        class="primary-action-btn">
+        {{ getButtonText() }}
+      </button>
+
+      <!-- Botones secundarios si existen -->
+      <ng-container *ngIf="hasSecondaryActions()">
+        <button 
+          *ngFor="let action of getSecondaryActions()"
+          mat-button 
+          color="accent" 
+          (click)="onSecondaryActionClick(action)"
+          class="secondary-action-btn">
+          <mat-icon>{{ action.icon }}</mat-icon>
+          {{ action.label }}
+        </button>
+      </ng-container>
+    </div>
+  </mat-card-content>
+</mat-card>

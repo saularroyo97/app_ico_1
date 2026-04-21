@@ -1,0 +1,120 @@
+<!-- login.component.html -->
+<div class="login-container d-flex min-vh-100">
+  <!-- Panel izquierdo con imagen - Solo desktop -->
+  <div class="left-panel d-none d-lg-flex flex-column justify-content-center align-items-center">
+    <div class="doctor-image-container">
+      <img 
+        src="assets/images/doctor-profile.png" 
+        alt="Doctor profesional" 
+        class="doctor-image"
+      />
+    </div>
+    
+    <!-- Logo en la parte inferior -->
+    <div class="logo-container mt-4 mb-4">
+      <img
+        src="assets/images/logo_plm.svg"
+        alt="logo_plm"
+        class="logo_plm" 
+      />
+    </div>
+  </div>
+
+  <!-- Panel derecho con formulario -->
+  <div class="right-panel d-flex flex-column justify-content-center align-items-center">
+    <!-- Header móvil con logo -->
+    <div class="mobile-header d-lg-none text-center mb-4">
+      <div class="mobile-logo-container mb-3">
+        <img
+          src="assets/images/logoplmreceta.svg"
+          alt="logo_plm"
+          class="mobile-logo" 
+        />
+      </div>
+      <!-- Imagen del doctor para móvil -->
+      
+    </div>
+
+    <div class="form-wrapper">
+      <!-- Header -->
+      <div class="text-center mb-4"> 
+        <h1 class="welcome-title">
+          Hola, bienvenido(a) 
+          <span class="wave-emoji">👋</span>
+        </h1>
+        <p class="welcome-subtitle">
+          Crea tu cuenta para comenzar a recetar de forma<br class="d-none d-md-block">
+          digital, segura y personalizada
+        </p>
+      </div>
+
+      <!-- Formulario -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+        <!-- Campo Email -->
+        <mat-form-field appearance="fill" class="form-field">
+          <mat-label>Email</mat-label>
+          <input 
+            matInput 
+            type="email" 
+            formControlName="email"
+            placeholder="Ingresa tu email"
+          >
+          <mat-error *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+            {{ getEmailErrorMessage() }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Campo Contraseña -->
+        <mat-form-field appearance="fill" class="form-field">
+          <mat-label>Contraseña</mat-label>
+          <input 
+            matInput 
+            [type]="hidePassword ? 'password' : 'text'" 
+            formControlName="password"
+            placeholder="Ingresa tu contraseña"
+          >
+          <button 
+            mat-icon-button 
+            matSuffix 
+            type="button"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="'Hide password'"
+            [attr.aria-pressed]="hidePassword"
+          >
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+            {{ getPasswordErrorMessage() }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Remember me y Forgot password -->
+        <div class="form-options d-flex justify-content-between align-items-center mb-4">
+          <mat-checkbox  
+            formControlName="remember" 
+            class="example-margin">
+            <span class="recordar">Recordar</span>
+          </mat-checkbox>
+          <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <!-- Botón de login -->
+        <button 
+          mat-raised-button 
+          color="primary" 
+          type="submit"
+          class="login-button w-100 mb-4"
+          [disabled]="loginForm.invalid"
+        >
+          Iniciar sesión
+        </button>
+
+        <!-- Link de registro -->
+        <div class="text-center d-flex align-items-center justify-content-between">
+          <span class="register-text">¿No tienes cuenta?</span>
+          <button mat-button (click)="abrirRegistro()">Registrarse</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

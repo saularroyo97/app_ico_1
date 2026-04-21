@@ -1,0 +1,116 @@
+<!-- Estado 0: Vista de estrellas -->
+<div *ngIf="currentState === 0" class="rating-container">
+  <h3>¿Cómo calificarías tu experiencia?</h3>
+  
+  <div class="stars-container">
+    <div class="stars">
+      <input 
+        *ngFor="let star of getStarsArray()" 
+        type="radio" 
+        [id]="'star' + star" 
+        name="rating" 
+        [value]="star"
+        (change)="onRate(star)">
+      <label 
+        *ngFor="let star of getStarsArray()" 
+        [for]="'star' + star" 
+        class="star">
+        ★
+      </label>
+    </div>
+  </div>
+</div>
+
+<!-- Estado 1: Vista de comentario -->
+<div *ngIf="currentState === 1" class="comment-container">
+  <div class="rating-display">
+    <div class="stars-display">
+      <span 
+        *ngFor="let star of getStarsArray()" 
+        class="star-display"
+        [class.filled]="star <= selectedRating">
+        ★
+      </span>
+    </div>
+    <span class="rating-text">{{ getRatingText() }}</span>
+  </div>
+  
+  <h3>¡Gracias por tu calificación!</h3>
+  <p>¿Te gustaría agregar un comentario? (opcional)</p>
+  
+  <textarea 
+    [(ngModel)]="comment"
+    placeholder="Cuéntanos más sobre tu experiencia..."
+    class="comment-textarea"
+    rows="4">
+  </textarea>
+  
+  <div class="button-group">
+    <button type="button" class="btn btn-secondary" (click)="cancel()">
+      Cancelar
+    </button>
+    <button type="button" class="btn btn-primary" (click)="submit()">
+      Enviar
+    </button>
+  </div>
+</div>
+
+<!-- Estado 2: Dialog de encuesta -->
+<div *ngIf="currentState === 2" class="survey-dialog-overlay">
+  <div class="survey-dialog">
+    
+    <!-- Header -->
+    <h2 class="dialog-title">
+      <mat-icon class="success-icon">check_circle</mat-icon>
+      ¡Gracias por tu calificación!
+    </h2>
+    
+    <!-- Content -->
+    <div class="dialog-content">
+      
+      <!-- Icono de encuesta -->
+      <div class="survey-icon">
+        <mat-icon>assignment</mat-icon>
+      </div>
+      
+      <h3>¿Te gustaría llenar una encuesta de satisfacción?</h3>
+      <p>Nos ayudaría mucho conocer más detalles sobre tu experiencia</p>
+      
+      <!-- Rating summary -->
+      <div class="rating-summary">
+        <div class="stars-display">
+          <mat-icon 
+            *ngFor="let star of getStarsArray()" 
+            [class.filled]="star <= selectedRating"
+            class="star-icon">
+            star
+          </mat-icon>
+        </div>
+        <span class="rating-text">{{ getRatingText() }}</span>
+        <p class="comment-preview" *ngIf="comment">
+          "{{ comment }}"
+        </p>
+      </div>
+      
+    </div>
+    
+    <!-- Actions -->
+    <div class="dialog-actions">
+      <button mat-stroked-button 
+              (click)="onNoThanks()" 
+              class="btn-no">
+        <mat-icon>close</mat-icon>
+        No, gracias
+      </button>
+      
+      <button mat-flat-button 
+              color="primary"
+              (click)="onYesSurvey()" 
+              class="btn-yes">
+        <mat-icon>assignment</mat-icon>
+        Sí, llenar encuesta
+      </button>
+    </div>
+    
+  </div>
+</div>

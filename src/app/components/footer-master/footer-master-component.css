@@ -1,0 +1,39 @@
+.footer-master {
+  background-color: #f8f9fa; /* similar a bg-light */
+  text-align: center;
+  margin-top: auto; /* para que se pegue abajo en flexbox */
+  font-size: 0.9rem;
+  color: #6c757d; /* gris suave */
+  user-select: none;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.footer-master .footer-link {
+  color: #6c757d;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.footer-master .footer-link:hover,
+.footer-master .footer-link:focus {
+  color: #1458d9; /* color azul al pasar mouse */
+  text-decoration: underline;
+}
+
+.footer-master .separator {
+  color: #6c757d;
+  user-select: none;
+  margin: 0 0.3rem;
+}
+
+@media (max-width: 767px) {
+  .footer-master .separator {
+    display: none;
+  }
+  .footer-master .footer-link {
+    margin: 0 0.5rem;
+  }
+}

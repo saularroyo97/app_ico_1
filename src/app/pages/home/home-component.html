@@ -1,0 +1,265 @@
+<!-- MENU PRINCIPAL (Desktop siempre visible, Tablet/Móvil con drawer) -->
+<app-menu-master 
+  #menuMaster
+  [selectedConsultorio]="selectedConsultorio"
+  [sidebarOpen]="sidebarOpen"
+  [notificaciones]="notificaciones"
+  [hasNotificationComponent]="true"
+  [hasStarRatingComponent]="true"
+  (consultorioSeleccionado)="onConsultorioSeleccionado($event)"
+  (sidebarToggle)="onSidebarToggle($event)"
+  (menuItemClick)="onMenuItemClick()"
+  (nuevaRecetaClick)="onNuevaRecetaClick()"
+  (ratingSubmitted)="onMenuRatingSelected($event)"
+  (notificationActionClicked)="onNotificationAction($event)">
+</app-menu-master>
+
+<!-- CONTENEDOR PRINCIPAL CON CLASES DINÁMICAS CORREGIDAS -->
+<div class="container-fluid" 
+     [ngClass]="{
+       'layout-mobile': isMobile,
+       'layout-tablet': isTablet,
+       'layout-desktop-small': isDesktopSmall,
+       'layout-desktop-medium': isDesktopMedium,
+       'layout-desktop-large': isDesktopLarge,
+       'layout-4k': is4K,
+       'layout-ultrawide': isUltraWide,
+       'notifications-hidden': !shouldShowNotifications()
+     }"
+     [ngStyle]="getContainerStyle()">
+
+  <!-- SIDEBAR DESKTOP (Solo en Desktop, con lógica mejorada) -->
+  <div class="sidebar-column" 
+       [ngClass]="sidebarClasses" 
+       *ngIf="shouldShowSidebarInline()"
+       [style.width]="getSidebarWidth()">
+    <!-- El sidebar ya está incluido en app-menu-master arriba -->
+  </div>
+
+  <!-- COLUMNA PRINCIPAL -->
+  <div class="main-column d-flex flex-column flex-grow-1" [ngStyle]="getMainColumnStyle()">
+    
+    <!-- HEADER MÓVIL (Solo en móvil/tablet) -->
+    <div class="mobile-header d-flex justify-content-between align-items-center p-3" 
+         *ngIf="shouldShowMobileHeader()">
+      <button 
+        class="btn btn-outline-primary btn-sm d-flex align-items-center"
+        (click)="toggleSidebar()"
+        [attr.aria-label]="sidebarOpen ? 'Cerrar menú' : 'Abrir menú'">
+        <i class="fas" [ngClass]="sidebarOpen ? 'fa-times' : 'fa-bars'"></i>
+      </button>
+      
+      <img src="assets/images/logo-mini.png" 
+           alt="Logo" 
+           class="logo-mini" 
+           style="height: 30px;" />
+      
+      <button 
+        class="btn btn-outline-primary btn-sm position-relative"
+        (click)="toggleMobileNotifications()"
+        [attr.aria-label]="'Abrir notificaciones'">
+        <i class="fas fa-bell"></i>
+        <span *ngIf="unreadNotifications.length > 0"
+              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+          {{ unreadNotifications.length }}
+          <span class="visually-hidden">notificaciones sin leer</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- ÁREA DE CONTENIDO -->
+    <div class="content-area overflow-auto flex-grow-1">
+      <div class="content-wrapper p-3">
+        
+        <!-- Header bienvenida -->
+        <div class="welcome-section">
+          <h5 class="text-center header_main">
+            Bienvenido, <span class="text-primary">Dra. Fernanda Ramírez</span>
+          </h5>
+        </div>
+
+        <!-- Buscadores -->
+        <div class="search-section mb-4">
+          <div class="bg-white rounded p-3 mb-3" 
+               role="region" 
+               aria-label="Búsqueda de medicamentos">
+            <app-medicine-search></app-medicine-search>
+          </div>
+          <div class="bg-white rounded p-3 patient-search" 
+               role="region" 
+               aria-label="Búsqueda de pacientes">
+            <app-patient-search></app-patient-search>
+          </div>
+          
+          <!-- Favoritos -->
+          <div class="favorites-section" 
+               role="region" 
+               aria-label="Recetas y recomendaciones favoritas">
+            <div class="col cards_L_uno">
+              <app-recetas-favoritas></app-recetas-favoritas>
+            </div>
+            <div class="col cards_L_dos">
+              <app-recomendaciones-favoritas-componet></app-recomendaciones-favoritas-componet>
+            </div>
+          </div>
+        </div>
+
+        <!-- Router outlet -->
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer-master class="footer-section mt-auto"></footer-master>
+    
+  </div>
+
+  <!-- PANEL DE NOTIFICACIONES (Solo en Desktop Large+ cuando el panel de MenuMaster está cerrado) -->
+  <div class="notifications-column" 
+       *ngIf="shouldShowNotifications()"
+       [style.width]="getNotificationsWidth()"
+       role="complementary"
+       aria-label="Panel de notificaciones">
+    
+    <div class="notifications-content bg-light border-start h-100 d-flex flex-column p-3">
+      
+      <!-- Botón Nueva Receta -->
+      <div class="new-recipe-section mb-3">
+        <button class="btn btn-primary w-100 d-flex align-items-center justify-content-center py-3" 
+                (click)="onNuevaRecetaClick()"
+                [attr.aria-label]="'Crear nueva receta'">
+          <img src="assets/icons/receta_fav.svg"
+               alt="Nueva receta"
+               style="width: 24px; height: 24px;"
+               class="me-2" />
+          <span>Nueva receta</span>
+        </button>
+      </div>
+
+      <!-- Listado de notificaciones -->
+      <div class="notifications-section bg-white rounded p-3 mb-3 flex-grow-1" 
+           role="region" 
+           aria-label="Notificaciones recientes">
+        <h6 class="text-center mb-3" [ngStyle]="getTitleStyle()">
+          Notificaciones
+        </h6>
+        
+        <div class="notifications-list" 
+             [attr.aria-live]="'polite'"
+             style="max-height: 400px; overflow-y: auto;">
+          
+          <!-- Lista de notificaciones -->
+          <div *ngFor="let notif of notificaciones; trackBy: trackByNotificationId; let i = index">
+            <notification-master
+              [notification]="notif"
+              [ngClass]="{'mb-2': i < notificaciones.length - 1}"
+              (notificationActionClicked)="onNotificationAction($event)"
+              [attr.aria-label]="'Notificación: ' + notif.title">
+            </notification-master>
+          </div>
+          
+          <!-- MENSAJE CUANDO NO HAY NOTIFICACIONES -->
+          <div class="text-center text-muted py-4" 
+               *ngIf="notificaciones.length === 0"
+               role="status">
+            <i class="fas fa-bell-slash mb-2 d-block" 
+               style="font-size: 2rem; opacity: 0.3;"></i>
+            <p class="mb-0 small">No hay notificaciones</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banner decorativo -->
+      <div class="decoration-section mb-3 text-center">
+        <img src="assets/images/Group_34.svg"
+             alt="Decoración"
+             class="img-fluid"
+             style="max-width: 200px;" />
+      </div>
+
+      <!-- Rating -->
+      <div class="rating-section bg-white rounded p-3">
+        <h6 class="text-center mb-3" [ngStyle]="getTitleStyle()">
+          Calificar receta
+        </h6>
+        <div class="text-center">
+          <star-rating (ratingSubmitted)="onRatingSelected($event)"></star-rating>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIONES MÓVIL (Overlay) -->
+  <div class="mobile-notifications-overlay"
+       [ngClass]="{'show': showMobileNotifications}"
+       (click)="closeMobileNotifications()"
+       *ngIf="isMobileOrTablet"
+       role="dialog"
+       aria-modal="true"
+       [attr.aria-hidden]="!showMobileNotifications">
+    
+    <div class="mobile-notifications bg-white shadow-lg"
+         [ngClass]="{'show': showMobileNotifications}"
+         (click)="$event.stopPropagation()"
+         style="max-width: 400px; width: 100%;">
+      
+      <!-- Header del overlay -->
+      <div class="notifications-header p-3 bg-primary text-white d-flex justify-content-between align-items-center">
+        <h6 class="mb-0 fw-bold">Notificaciones</h6>
+        <button class="btn btn-outline-light btn-sm" 
+                (click)="closeMobileNotifications()"
+                aria-label="Cerrar panel de notificaciones">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <!-- Contenido del overlay -->
+      <div class="notifications-body p-3" 
+           style="max-height: calc(100vh - 120px); overflow-y: auto;">
+        
+        <!-- Botón Nueva Receta -->
+        <div class="mb-4">
+          <button class="btn btn-primary w-100 d-flex align-items-center justify-content-center py-3"
+                  (click)="onNuevaRecetaClick()">
+            <img src="assets/icons/receta_fav.svg" 
+                 alt="Nueva receta" 
+                 style="width: 24px; height: 24px;" 
+                 class="me-2" />
+            <span>Nueva receta</span>
+          </button>
+        </div>
+
+        <!-- Lista de notificaciones móvil -->
+        <div class="mobile-notifications-list mb-4">
+          <h6 class="mb-3 text-muted">Notificaciones recientes</h6>
+          
+          <div *ngFor="let notif of notificaciones; trackBy: trackByNotificationId; let i = index">
+            <notification-master 
+              [notification]="notif"
+              [ngClass]="{'mb-3': i < notificaciones.length - 1}"
+              (notificationActionClicked)="onNotificationAction($event)">
+            </notification-master>
+          </div>
+          
+          <!-- Sin notificaciones móvil -->
+          <div class="text-center text-muted py-4" 
+               *ngIf="notificaciones.length === 0">
+            <i class="fas fa-bell-slash mb-2 d-block" 
+               style="font-size: 2rem; opacity: 0.3;"></i>
+            <p class="mb-0">No hay notificaciones</p>
+          </div>
+        </div>
+
+        <!-- Rating móvil -->
+        <div class="pt-3 border-top">
+          <h6 class="text-center mb-3">Calificar receta</h6>
+          <div class="text-center">
+            <star-rating (ratingSubmitted)="onRatingSelected($event)"></star-rating>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+

@@ -1,0 +1,83 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* En styles.css */
+.mat-mdc-menu-panel.custom-menu-panel {
+  min-width: 250px !important;
+  text-align: center !important;
+  background-color: red !important;
+}
+
+/* También para el contenido interno */
+.mat-mdc-menu-panel.custom-menu-panel .mat-mdc-menu-content {
+  background-color: red !important;
+}
+
+.mat-mdc-menu-panel {
+    min-width: 140px !important;
+    max-width: 300px !important;
+        font-size: 1.2rem !important; ;
+}
+
+.mat-mdc-menu-item-text{
+    font-size: 1.1rem !important;
+}
+
+.sidebar-container {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-container {
+  min-height: 100vh;
+}
+
+.content-area {
+  overflow-y: auto;
+  height: 100vh;
+}
+
+/* Asegura que el menú ocupe todo el espacio disponible */
+menu-master {
+  display: block;
+  height: 100%;
+}
+
+.patient-header button {
+  border-radius: 20px;
+  font-weight: normal;
+  text-transform: none;
+  font-size: 1rem;
+  color: #1458D9 !important;
+}
+.receta-favota-header button {
+  border-radius: 20px;
+  font-weight: normal;
+  text-transform: none;
+  font-size: 1rem;
+  color: #1458D9 !important;
+}
+.recomendacion-favota-header button {
+  border-radius: 20px;
+  font-weight: normal;
+  text-transform: none;
+  font-size: 1rem;
+  color: #1458D9 !important;
+}
+
+.menu-master.component .consultorio-btn {
+  width: 100%;
+  color: #1458D9;
+  padding: 12px 16px;
+  border-radius: 6px;
+  text-align: left;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+
